@@ -421,6 +421,9 @@ body,.page.active,#page-accueil{overflow:visible}
 .nav-logo{position:relative;background:none}
 .nav-logo::before{content:"";position:absolute;top:0;left:0;width:87px;height:58px;background:var(--logo-bg) center/100% 100% no-repeat;clip-path:var(--brand-outline);-webkit-clip-path:var(--brand-outline);pointer-events:none}
 @media(max-width:768px){.nav-logo::before{width:78px;height:52px}}
+
+/* One brand image only: navigation bar. */
+.page::before,.hero-logo-glow{background-image:none!important;display:none!important}
 </style>
 </head>
 <body>
@@ -446,7 +449,6 @@ body,.page.active,#page-accueil{overflow:visible}
     <div class="hero-logo-glow parallax-layer" data-parallax-speed="0.24" data-parallax-scale="1.06"></div>
     <div class="hero-road parallax-layer" data-parallax-speed="0.42" data-parallax-base="translateX(-50%)"></div>
     <div class="hero-content parallax-layer" data-parallax-speed="-0.08">
-      <div class="hero-brand" role="img" aria-label="Logo original de L’Entrée – scellant d’asphalte au bitume"></div>
       <div class="hero-kicker">Montréal et région • Résidentiel & commercial</div>
       <div class="hero-eyebrow">Votre entrée. Notre savoir-faire.</div>
       <h1 class="hero-title">Le noir. <span>Comme au premier jour.</span></h1>
@@ -534,7 +536,6 @@ body,.page.active,#page-accueil{overflow:visible}
     <button class="btn-dark" onclick="showPage('soumission')">Demander une Soumission</button>
   </div>
   <footer>
-    <div class="footer-logo">L'<span>Entree</span></div>
     <div class="footer-tagline">Scellant d'Asphalte au Bitume - Montreal et Region</div>
     <div class="footer-links">
       <button onclick="showPage('accueil')">Accueil</button>
@@ -578,7 +579,6 @@ body,.page.active,#page-accueil{overflow:visible}
       <button class="btn-dark" onclick="showPage('soumission')">Demander une Soumission</button>
     </div>
     <footer>
-      <div class="footer-logo">L'<span>Entree</span></div>
       <div class="footer-tagline">Scellant d'Asphalte au Bitume - Montreal et Region</div>
       <div class="footer-links">
         <button onclick="showPage('accueil')">Accueil</button>
@@ -640,7 +640,6 @@ body,.page.active,#page-accueil{overflow:visible}
       </div>
     </section>
     <footer>
-      <div class="footer-logo">L'<span>Entree</span></div>
       <div class="footer-tagline">Scellant d'Asphalte au Bitume - Montreal et Region</div>
       <div class="footer-links">
         <button onclick="showPage('accueil')">Accueil</button>
@@ -720,7 +719,6 @@ body,.page.active,#page-accueil{overflow:visible}
       </div>
     </section>
     <footer>
-      <div class="footer-logo">L'<span>Entree</span></div>
       <div class="footer-tagline">Scellant d'Asphalte au Bitume - Montreal et Region</div>
       <div class="footer-links">
         <button onclick="showPage('accueil')">Accueil</button>
@@ -857,7 +855,6 @@ body,.page.active,#page-accueil{overflow:visible}
       </div>
     </section>
     <footer>
-      <div class="footer-logo">L'<span>Entree</span></div>
       <div class="footer-tagline">Scellant d'Asphalte au Bitume - Montreal et Region</div>
       <div class="footer-links">
         <button onclick="showPage('accueil')">Accueil</button>
