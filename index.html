@@ -260,6 +260,74 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 @media(max-height:650px) and (orientation:landscape){.motion-still{min-height:0}.motion-comparison{height:36svh}.motion-note,.motion-caption{display:none}.motion-wrap{padding-top:72px}.motion-divider{margin:8px 0 6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion-story{height:auto}.motion-still{position:relative;height:auto;padding:35px 0;min-height:0}.motion-img{transform:none!important}.motion-wrap{padding-top:0}.hero-content{animation:none}.parallax-layer{transform:none!important}.service-card,.why-card,.project-card,.btn-primary,.btn-secondary{transition:none}}
 
+
+/* V2 / Apple-like scrollytelling: no parent scrolling container can inhibit position:sticky. */
+html{overflow-x:clip;overflow-y:visible;scroll-behavior:auto}
+body{overflow:visible}
+.page{overflow:visible}
+@supports(overflow:clip){body{overflow-x:clip}}
+.hero{min-height:88vh;min-height:88svh;padding-bottom:35px}
+.hero-photo{inset:-5%;opacity:1;transform-origin:50% 65%;will-change:transform;filter:saturate(.88) contrast(1.06) brightness(.88)}
+.hero-bg{transform:none!important;background:linear-gradient(0deg,#060708 0%,#060708e9 9%,#06070870 44%,#06070808 78%),linear-gradient(90deg,#06070899,transparent 80%)}
+.hero-content{transform:translate3d(0,0,0);will-change:transform,opacity}
+.hero .motion-cue{color:#f3f3f3}
+.stats-strip{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:none;min-height:146px;padding:25px 6vw;background:#131517;border-top:1px solid #ffffff20;border-bottom:1px solid #ffffff20;box-shadow:0 12px 46px #0004}
+.stats-strip>div{padding:7px 8px;text-align:center}
+.stat-num{font-size:clamp(2.1rem,4.1vw,3.6rem);color:var(--orange)}
+.stat-label{font-size:13px;color:#f4f4f4;line-height:1.35;white-space:normal;text-transform:none}
+.motion-story{height:222vh;height:222svh;position:relative;overflow:visible;--reveal-pos:0%;--reveal-cut:100%;--zoom:1;--lift:0px;--frame-y:0px;--shade:1;--copy-shift:0px;--copy-opacity:1;--story-progress:0%}
+.motion-still{position:-webkit-sticky;position:sticky;top:0;height:100vh;height:100svh;min-height:0;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.motion-background{position:absolute;inset:-8%;transform:none;filter:blur(18px) saturate(.76) brightness(.47);will-change:transform}
+.motion-shade{background:linear-gradient(0deg,#08090a 0%,#08090a6b 20%,transparent 53%,#08090a78 83%,#08090a 100%);pointer-events:none}
+.motion-wrap{width:min(1180px,95vw);height:100%;padding:84px 0 16px;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto auto auto;align-content:center;justify-items:center;gap:8px}
+.motion-kicker{margin:0;line-height:1.4}
+.motion-heading{margin:0 0 7px;font-size:clamp(2rem,5.6vw,5.25rem);letter-spacing:-.07em;line-height:.96;transform:translate3d(0,var(--copy-shift),0);opacity:var(--copy-opacity);will-change:transform,opacity}
+.motion-pager{margin:0;gap:8px}
+.motion-pager button{padding:7px 14px;min-height:35px;font-size:12px}
+.motion-comparison{position:relative;width:100%;height:100%;min-height:160px;max-height:66vh;overflow:hidden;border-radius:26px;transform:translate3d(0,var(--frame-y),0);will-change:transform}
+.motion-img{object-fit:cover;object-position:50% 58%;transform-origin:50% 65%;transform:translate3d(0,var(--lift),0) scale(var(--zoom));will-change:transform}
+.motion-after{-webkit-clip-path:inset(0 var(--reveal-cut) 0 0);clip-path:inset(0 var(--reveal-cut) 0 0)}
+.motion-line{left:var(--reveal-pos);background:#fff;box-shadow:0 0 0 1px #0004,0 0 16px #0008}
+.motion-caption{height:auto;min-height:15px;font-size:11px;margin:1px 0;line-height:1.2}
+.motion-slider{height:22px;width:min(420px,70vw);margin:0;touch-action:pan-y}
+.motion-note{font-size:11px;padding:0 8px;margin:0;line-height:1.25}
+.motion-divider{display:none}
+.motion-progress{position:absolute;bottom:0;left:0;right:0;height:3px;background:#ffffff22;z-index:6;pointer-events:none}
+.motion-progress span{display:block;width:var(--story-progress);height:100%;background:var(--orange)}
+.motion-depth-title{position:absolute;z-index:5;inset:auto 7% 14% 7%;opacity:0;transform:translate3d(0,28px,0);pointer-events:none;font-size:clamp(1.65rem,5.5vw,5rem);font-weight:730;letter-spacing:-.065em;line-height:.96;text-shadow:0 3px 24px #000;will-change:transform,opacity}
+.motion-depth-title small{display:block;font-size:.33em;line-height:1.2;letter-spacing:.13em;text-transform:uppercase;color:#ffad76;margin-bottom:8px}
+.hero-photo{animation:none!important}
+@media(max-width:700px){
+ .hero{height:auto;min-height:82vh;min-height:82svh;padding-bottom:21px}
+ .hero-content{padding-bottom:37px}
+ .hero-title{font-size:clamp(2.95rem,13vw,6rem)}
+ .hero-title span{margin-top:9px}
+ .hero-sub{margin-bottom:17px}
+ .stats-strip{grid-template-columns:repeat(2,minmax(0,1fr));min-height:0;padding:11px 13px;gap:8px}
+ .stats-strip>div{border:1px solid #ffffff14;background:#1c1e20;border-radius:14px;padding:12px 4px;min-width:0}
+ .stat-num{font-size:clamp(1.9rem,8.5vw,2.7rem);line-height:1}
+ .stat-label{font-size:11px;margin-top:6px;line-height:1.2}
+ .motion-story{height:212vh;height:212svh}
+ .motion-still{height:100vh;height:100svh}
+ .motion-wrap{padding:78px 0 19px;width:calc(100% - 20px);gap:7px}
+ .motion-heading{font-size:clamp(2rem,9.7vw,3.2rem);margin:0}
+ .motion-kicker{font-size:10px}
+ .motion-pager button{padding:5px 11px;min-height:30px;font-size:11px}
+ .motion-comparison{max-height:63vh;min-height:140px;border-radius:17px}
+ .motion-slider{width:75vw;height:23px}
+ .motion-caption{font-size:10px;min-height:14px}
+ .motion-note{font-size:10px;line-height:1.25}
+}
+@media(max-height:590px) and (orientation:landscape){.motion-wrap{padding:73px 0 9px;gap:4px}.motion-heading{font-size:2rem}.motion-kicker,.motion-note{display:none}.motion-comparison{min-height:110px}.motion-pager button{min-height:27px;padding:4px 10px}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .hero-photo,.hero-content,.motion-comparison,.motion-background,.motion-img,.motion-heading{transform:none!important;opacity:1!important}
+ .motion-story{height:auto}.motion-still{position:relative;height:auto;min-height:0;padding:0}
+ .motion-wrap{height:auto;padding:32px 0;display:flex;flex-direction:column;gap:12px}
+ .motion-comparison{height:clamp(220px,50vh,480px);min-height:220px}
+ .motion-progress,.motion-depth-title{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -278,7 +346,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 
 <div class="page active" id="page-accueil">
   <section class="hero">
-    <div class="hero-photo parallax-layer" data-parallax-speed="0.16" data-parallax-scale="1.12"></div>
+    <div class="hero-photo parallax-layer" data-parallax-speed="0" data-parallax-scale="1"></div>
     <div class="hero-bg parallax-layer" data-parallax-speed="0.18"></div>
     <div class="hero-grid parallax-layer" data-parallax-speed="0.12"></div>
     <div class="hero-logo-glow parallax-layer" data-parallax-speed="0.24" data-parallax-scale="1.06"></div>
@@ -295,6 +363,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
       <div class="motion-cue"><span aria-hidden="true">↓</span> Défilez pour voir la différence</div>
     </div>
   </section>
+  <div class="stats-strip" aria-label="L’Entrée en chiffres">
+    <div><div class="stat-num">2000+</div><div class="stat-label">Projets Completés</div></div>
+    <div><div class="stat-num">10+</div><div class="stat-label">Années Experience</div></div>
+    <div><div class="stat-num">100%</div><div class="stat-label">Satisfaction Client</div></div>
+    <div><div class="stat-num">48h</div><div class="stat-label">Délai de Réponse</div></div>
+  </div>
   <section id="transformation" class="motion-story" aria-label="Transformation avant et après">
     <div class="motion-still">
       <div class="motion-background" aria-hidden="true"></div><div class="motion-shade" aria-hidden="true"></div>
@@ -309,6 +383,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
           <img class="motion-img motion-before" id="motion-before" alt="Entrée avant application du scellant" loading="lazy">
           <img class="motion-img motion-after" id="motion-after" alt="Entrée après application du scellant" loading="lazy">
           <div class="motion-line" aria-hidden="true"></div>
+          <div class="motion-depth-title" aria-hidden="true"><small>Après l’application</small>Un noir profond.<br>Une entrée protégée.</div>
           <span class="motion-label after">APRÈS</span><span class="motion-label before">AVANT</span>
         </div>
         <div class="motion-caption" id="motion-caption">Grande allée • Rive-Nord, QC</div>
@@ -316,14 +391,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
         <div class="motion-divider" aria-hidden="true"></div>
         <p class="motion-note">Défilez ou utilisez le curseur pour découvrir les photos de nos travaux.</p>
       </div>
+      <div class="motion-progress" aria-hidden="true"><span></span></div>
     </div>
   </section>
-  <div class="stats-strip">
-    <div><div class="stat-num">2000+</div><div class="stat-label">Projets Completés</div></div>
-    <div><div class="stat-num">10+</div><div class="stat-label">Années Experience</div></div>
-    <div><div class="stat-num">100%</div><div class="stat-label">Satisfaction Client</div></div>
-    <div><div class="stat-num">48h</div><div class="stat-label">Délai de Réponse</div></div>
-  </div>
+
   <section class="section section-dark" style="background:#0d0d0d;"><div class="parallax-surface parallax-layer" data-parallax-speed="0.14" data-parallax-scale="1.08"></div>
     <h2 class="section-title">Nos Services</h2><div class="orange-line"></div>
     <p class="section-sub">Des solutions complètes pour votre asphalte, de la préparation au scellant final.</p>
@@ -845,6 +916,7 @@ function initParallax(){
   function update(){
     var viewportH=window.innerHeight||document.documentElement.clientHeight;
     layers.forEach(function(layer){
+      if(layer.closest('.hero')) return;
       var target=layer.closest('.hero')||layer.closest('.parallax-band')||layer.closest('.page-hero')||layer.closest('.section-dark')||layer.parentElement||layer;
       var rect=target.getBoundingClientRect();
       if(!rect.height||rect.bottom < -180 || rect.top > viewportH+180) return;
@@ -872,26 +944,61 @@ buildProjects();
 renderReviews();
 initParallax();
 
+
 (function initImmersiveStory(){
-  const story=document.getElementById('transformation'), before=document.getElementById('motion-before'),after=document.getElementById('motion-after'), cap=document.getElementById('motion-caption'),slider=document.getElementById('motion-slider'), choices=[...story.querySelectorAll('[data-project]')], reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const pairs=[{before:'p8',after:'p7',label:'Grande allée • Rive-Nord, QC'},{before:'p9',after:'p6',label:'Maison • Longueuil, QC'}];
-  let active=0,current=0,manualUntil=0,ticking=false;
-  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
-  function paint(value,zoom=1.04){current=clamp(value,0,1);story.style.setProperty('--reveal',current.toFixed(3));story.style.setProperty('--zoom',zoom.toFixed(3));slider.value=String(Math.round(current*100));slider.setAttribute('aria-valuetext',Math.round(current*100)+' % après');}
-  function selectProject(i){active=i;const p=pairs[i];before.src=PHOTOS[p.before];after.src=PHOTOS[p.after];story.style.setProperty('--story-image','url("'+PHOTOS[p.after]+'")');cap.textContent=p.label;choices.forEach((c,k)=>c.setAttribute('aria-pressed',k===i?'true':'false'));}
-  function update(){ticking=false;if(!story.getClientRects().length)return;
-    const r=story.getBoundingClientRect(),h=story.querySelector('.motion-still').offsetHeight,room=Math.max(1,r.height-h);
-    const progress=clamp(-r.top/room,0,1);
-    if(reduce.matches){paint(current,1);return;}
-    if(Date.now()<manualUntil&&r.top<window.innerHeight&&r.bottom>0){paint(current,1.04);return;}
-    const eased=clamp((progress-.06)/.83,0,1);paint(eased,1.04+progress*.09);
-  }
-  function queue(){if(!ticking){requestAnimationFrame(update);ticking=true;}}
-  slider.addEventListener('input',()=>{manualUntil=Date.now()+14000;paint(Number(slider.value)/100,1.025);});
-  choices.forEach((b,i)=>b.addEventListener('click',()=>{selectProject(i);manualUntil=Date.now()+10000;paint(.50,1.025)}));
-  window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue);reduce.addEventListener?.('change',queue);
-  document.addEventListener('click',queue,{passive:true});
-  selectProject(0);paint(reduce.matches?.5:0,1.04);queue();
+ const story=document.getElementById('transformation'), before=document.getElementById('motion-before'),after=document.getElementById('motion-after'),cap=document.getElementById('motion-caption'),slider=document.getElementById('motion-slider'),choices=[...story.querySelectorAll('[data-project]')],reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const hero=document.querySelector('#page-accueil .hero'),heroPhoto=hero.querySelector('.hero-photo'),heroCopy=hero.querySelector('.hero-content');
+ const still=story.querySelector('.motion-still'),bg=story.querySelector('.motion-background'),depthCopy=story.querySelector('.motion-depth-title'),labelAfter=story.querySelector('.motion-label.after'),labelBefore=story.querySelector('.motion-label.before'),line=story.querySelector('.motion-line');
+ const pairs=[{before:'p8',after:'p7',label:'Grande allée • Rive-Nord, QC'},{before:'p9',after:'p6',label:'Maison • Longueuil, QC'}];
+ let current=0,manualUntil=0,ticking=false,lastScrollY=window.scrollY||0;
+ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),mix=(a,b,t)=>a+(b-a)*t;
+ function write(n,v){story.style.setProperty(n,v);}
+ function paint(value,frame=0,progress=value,manual=false){
+   current=clamp(value,0,1);
+   const pct=current*100,cut=(100-pct).toFixed(2)+'%';
+   write('--reveal-pos',pct.toFixed(2)+'%');write('--reveal-cut',cut);write('--story-progress',(progress*100).toFixed(2)+'%');
+   // Safari-safe literal percentages; complementary standard and prefixed clip-path.
+   after.style.clipPath='inset(0 '+cut+' 0 0)';after.style.webkitClipPath=after.style.clipPath;
+   line.style.left=pct.toFixed(2)+'%';line.style.opacity=pct>1&&pct<99?'1':'0';
+   labelAfter.style.opacity=pct<7?'0':'1';labelBefore.style.opacity=pct>93?'0':'1';
+   const zoom=reduce.matches?1:(manual?1.025:mix(1.01,1.44,frame));
+   const lift=reduce.matches||manual?0:mix(0,-Math.min(56,still.offsetHeight*.07),frame);
+   write('--zoom',zoom.toFixed(3));write('--lift',lift.toFixed(1)+'px');
+   write('--frame-y',(reduce.matches||manual?0:Math.sin(progress*Math.PI)*-15).toFixed(1)+'px');
+   write('--copy-shift',(reduce.matches||manual?0:-16*progress).toFixed(1)+'px');
+   write('--copy-opacity',String(reduce.matches||manual?1:Math.max(.6,1-progress*.4)));
+   bg.style.transform=reduce.matches?'none':'translate3d(0,'+(30*frame).toFixed(1)+'px,0) scale('+mix(1.06,1.21,frame).toFixed(3)+')';
+   const titleOpacity=reduce.matches||manual?0:clamp((progress-.70)/.18,0,1);
+   depthCopy.style.opacity=String(titleOpacity);depthCopy.style.transform='translate3d(0,'+mix(28,0,titleOpacity).toFixed(1)+'px,0)';
+   slider.value=String(Math.round(pct));slider.setAttribute('aria-valuetext',Math.round(pct)+' % après');
+ }
+ function selectProject(i){const p=pairs[i];before.src=PHOTOS[p.before];after.src=PHOTOS[p.after];story.style.setProperty('--story-image','url("'+PHOTOS[p.after]+'")');cap.textContent=p.label;choices.forEach((c,k)=>c.setAttribute('aria-pressed',k===i?'true':'false'));}
+ function update(){
+   ticking=false;if(!story.getClientRects().length)return;
+   const hr=hero.getBoundingClientRect(),vh=window.innerHeight||document.documentElement.clientHeight,hp=clamp(-hr.top/Math.max(1,hr.height*.70),0,1);
+   if(reduce.matches){heroPhoto.style.transform='none';heroCopy.style.transform='none';heroCopy.style.opacity='1';}
+   else{
+     // Dramatic, smooth motion immediately on the first swipe, even on mobile.
+     heroPhoto.style.transform='translate3d(0,'+(hp*72).toFixed(1)+'px,0) scale('+mix(1.04,1.38,hp).toFixed(3)+')';
+     heroCopy.style.transform='translate3d(0,'+(-hp*78).toFixed(1)+'px,0)';
+     heroCopy.style.opacity=String(Math.max(.24,1-.76*hp));
+   }
+   const r=story.getBoundingClientRect(),h=still.offsetHeight,room=Math.max(1,r.height-h),progress=clamp(-r.top/room,0,1);
+   if(reduce.matches){paint(current,0,0,true);return;}
+   if(Date.now()<manualUntil&&r.top<vh&&r.bottom>0){paint(current,0,progress,true);return;}
+   // First quarter approaches the original surface, next half wipes to the finished photo.
+   const wipe=clamp((progress-.18)/.56,0,1);
+   const eased=wipe*wipe*(3-2*wipe);
+   const scale=clamp(progress/.95,0,1);
+   paint(eased,scale,progress);
+ }
+ function queue(){if(!ticking){requestAnimationFrame(update);ticking=true;}}
+ slider.addEventListener('input',()=>{manualUntil=Date.now()+12000;paint(Number(slider.value)/100,0,0,true);});
+ choices.forEach((b,i)=>b.addEventListener('click',()=>{selectProject(i);manualUntil=Date.now()+8000;paint(.50,0,0,true)}));
+ window.addEventListener('scroll',()=>{const y=window.scrollY||0;if(Math.abs(y-lastScrollY)>18)manualUntil=0;lastScrollY=y;queue()},{passive:true});
+ window.addEventListener('resize',queue);reduce.addEventListener?.('change',queue);
+ document.addEventListener('click',queue,{passive:true});
+ selectProject(0);paint(reduce.matches?.5:0,0,0,reduce.matches);queue();
 })();
 
 </script>
