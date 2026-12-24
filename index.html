@@ -413,6 +413,14 @@ body,.page.active,#page-accueil{overflow:visible}
 @media(max-width:768px){.nav-logo{flex:0 0 116px;width:116px;height:52px}.hero-brand{width:155px;margin-bottom:14px}#page-projets .project-img{height:clamp(240px,70vw,360px)}}
 @media(max-width:355px){.nav-logo{flex-basis:94px;width:94px}}
 @media(prefers-reduced-motion:reduce){#page-projets .project-img img,#page-projets .project-card:hover .project-img img{transform:none!important;will-change:auto}}
+
+/* Show the supplied full logo, with the surrounding black rectangle hidden
+   by a CSS outline; no alteration to its text, image bytes, or colours. */
+:root{--brand-outline:polygon(50.521% 0.293%, 55.339% 0.684%, 60.221% 2.246%, 64.909% 4.980%, 69.141% 8.984%, 71.159% 12.891%, 73.763% 11.621%, 77.604% 9.277%, 79.557% 9.375%, 81.510% 11.328%, 82.292% 14.746%, 81.706% 16.406%, 80.599% 17.969%, 81.771% 21.289%, 83.464% 25.977%, 84.896% 30.078%, 86.068% 34.766%, 86.589% 39.746%, 94.401% 45.312%, 95.052% 49.023%, 94.401% 54.883%, 93.620% 60.059%, 91.797% 64.648%, 89.714% 67.676%, 89.844% 70.312%, 86.914% 76.270%, 84.245% 79.785%, 74.089% 78.320%, 73.438% 81.348%, 70.312% 86.230%, 65.885% 91.211%, 60.742% 95.312%, 55.469% 98.242%, 50.716% 99.902%, 46.615% 98.047%, 42.318% 95.117%, 37.760% 91.406%, 33.333% 87.012%, 29.753% 82.617%, 26.953% 79.297%, 17.578% 80.176%, 13.672% 74.121%, 14.583% 71.973%, 6.706% 72.852%, 7.617% 65.430%, 8.203% 59.570%, 8.594% 53.906%, 9.310% 46.973%, 9.375% 43.945%, 9.440% 39.648%, 10.352% 38.184%, 15.560% 36.719%, 15.430% 33.496%, 19.792% 27.539%, 22.526% 26.074%, 23.438% 23.828%, 24.805% 23.926%, 26.693% 18.750%, 29.492% 13.672%, 32.747% 9.277%, 36.458% 5.762%, 40.755% 2.930%, 45.312% 1.074%)}
+.hero-brand,.footer-logo{clip-path:var(--brand-outline);-webkit-clip-path:var(--brand-outline);background-size:100% 100%;background-position:center}
+.nav-logo{position:relative;background:none}
+.nav-logo::before{content:"";position:absolute;top:0;left:0;width:87px;height:58px;background:var(--logo-bg) center/100% 100% no-repeat;clip-path:var(--brand-outline);-webkit-clip-path:var(--brand-outline);pointer-events:none}
+@media(max-width:768px){.nav-logo::before{width:78px;height:52px}}
 </style>
 </head>
 <body>
