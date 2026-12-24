@@ -177,6 +177,89 @@ footer{background:#050505;border-top:1px solid #1a1a1a;padding:3rem 2rem 2rem;te
   .hero-road{opacity:0.6;height:62%;}
   .parallax-band{min-height:34vh;padding:2.7rem 1.2rem;}
 }
+
+/* L'Entrée — immersive motion system, 2026. */
+:root{--orange:#ff8948;--ob:#ffa56d;--ink:#f5f5f5;--accent:#ff8948}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Barlow',sans-serif;background:#070809;color:var(--ink);font-size:16px;line-height:1.5}
+nav{height:70px;background:rgba(9,10,11,.78);border-bottom:1px solid #ffffff1a;backdrop-filter:saturate(135%) blur(20px);box-shadow:none;padding:0 clamp(18px,5vw,80px)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:2.1rem;letter-spacing:.025em}
+.nav-links button{font-family:inherit;text-transform:none;letter-spacing:-.01em;font-size:14px;color:#c8cace}
+.nav-cta{border-radius:100px!important;padding:10px 20px!important}
+.hero{min-height:100svh;align-items:end;justify-content:start;padding:110px clamp(18px,7vw,110px) 55px;isolation:isolate}
+.hero-photo{inset:-14%;background-image:var(--hero-photo,none);background-position:50% 60%;opacity:1;filter:saturate(.82) contrast(1.07) brightness(.88)}
+.hero-bg{background:linear-gradient(0deg,#060708 0%,#060708db 12%,#06070880 36%,#06070810 70%),linear-gradient(90deg,#060708b0 0%,transparent 72%);inset:0;z-index:0}
+.hero-grid,.hero-road,.hero-logo-glow{display:none}
+.hero-content{animation:fadeUp .9s ease both;position:relative;background:transparent;border:0;box-shadow:none;backdrop-filter:none;padding:0 0 56px;border-radius:0;text-align:left;max-width:900px}
+.hero-kicker{border:none;background:none;color:#f1f1f1;padding:0;font:600 clamp(11px,1.1vw,15px)/1.4 inherit;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px;display:block;backdrop-filter:none}
+.hero-kicker:before,.hero-kicker:after{display:none}.hero-eyebrow{font:600 14px/1.5 inherit;letter-spacing:0;text-transform:none;color:var(--orange);margin:0 0 10px}
+.hero-title{font-family:inherit;font-size:clamp(3.6rem,9.7vw,10rem);font-weight:750;line-height:.86;letter-spacing:-.08em;background:none;-webkit-text-fill-color:#fff;color:#fff;margin:0 0 30px}
+.hero-title span{font-family:inherit;font-size:.54em;letter-spacing:-.065em;color:#e4e7ea;-webkit-text-fill-color:#e4e7ea;margin-top:14px;font-weight:630}
+.hero-sub{color:#dedfe0;font-size:clamp(1rem,1.7vw,1.25rem);line-height:1.55;max-width:620px;margin:0 0 26px}
+.hero-btns{justify-content:start}.btn-primary,.btn-secondary,.btn-dark{font:650 15px/1.2 inherit;font-family:inherit;font-weight:650;font-size:15px;letter-spacing:-.02em;text-transform:none;padding:14px 21px;border-radius:100px;clip-path:none;transition:opacity .2s,transform .2s,background .2s;min-height:46px}
+.btn-primary{color:#1b1008;background:var(--orange)}.btn-secondary{color:#fff;border:1px solid #ffffff59;background:#ffffff0b}
+.btn-primary:hover,.btn-dark:hover,.btn-secondary:hover{transform:translateY(-2px)}
+.motion-cue{position:absolute;bottom:0;left:0;color:#d5d6d8;letter-spacing:.08em;text-transform:uppercase;font-size:11px;display:flex;align-items:center;gap:10px}.motion-cue span{display:inline-block;border:1px solid #ffffff5c;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.motion-story{height:205svh;position:relative;background:#08090a;--reveal:0;--zoom:1.04}
+.motion-still{position:sticky;top:0;height:100svh;min-height:590px;overflow:hidden;display:grid;align-items:center;justify-items:center;isolation:isolate}
+.motion-background{position:absolute;inset:0;z-index:-2;background-image:var(--story-image);background-size:cover;background-position:center;filter:blur(24px) saturate(.66) brightness(.44);transform:scale(1.10)}
+.motion-shade{position:absolute;inset:0;background:linear-gradient(0deg,#08090a 1%,transparent 40%,#08090a32 62%,#08090a 100%);z-index:-1}
+.motion-wrap{width:min(1110px,91vw);padding-top:64px;display:flex;flex-direction:column;align-items:center}
+.motion-kicker{font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:6px}
+.motion-heading{font-size:clamp(2rem,4.8vw,4rem);font-weight:700;line-height:1;letter-spacing:-.065em;text-align:center;margin-bottom:18px}
+.motion-comparison{position:relative;width:100%;height:clamp(220px,55svh,565px);border-radius:24px;overflow:hidden;isolation:isolate;background:#161819;box-shadow:0 45px 90px #0008;border:1px solid #ffffff26}
+.motion-img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 62%;transform:scale(var(--zoom));will-change:transform}
+.motion-after{clip-path:inset(0 calc(100% - var(--reveal)*100%) 0 0)}
+.motion-line{position:absolute;left:calc(var(--reveal)*100%);width:2px;height:100%;background:#fff;opacity:1;transform:translateX(-1px);box-shadow:0 0 18px #0008;pointer-events:none}
+.motion-label{position:absolute;z-index:3;top:16px;background:#191a1dbe;color:#fff;border:1px solid #ffffff26;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:600;letter-spacing:.015em;backdrop-filter:blur(12px)}
+.motion-label.after{left:14px;color:#13100d;background:#ff8948}.motion-label.before{right:14px}
+.motion-caption{height:42px;color:#aaa;font-size:11px;text-align:center;display:grid;place-items:center}
+.motion-slider{width:min(360px,80vw);accent-color:var(--orange);height:22px;cursor:pointer;touch-action:pan-y}
+.motion-pager{display:flex;gap:7px;justify-content:center;margin-bottom:12px}
+.motion-pager button{border:1px solid #ffffff38;background:#131416;color:#ddd;border-radius:100px;min-height:36px;padding:7px 12px;font-size:12px;cursor:pointer}
+.motion-pager button[aria-pressed=true]{background:#fafafa;color:#171717;border-color:#fafafa}
+.motion-note{color:#b4b4b4;font-size:12px;text-align:center;line-height:1.4;max-width:550px}
+.motion-divider{height:1px;width:min(100%,700px);background:linear-gradient(90deg,transparent,#ffffff2c,transparent);margin:28px 0 18px}
+.motion-visual,.motion-heading,.motion-caption{transition:none}
+.stats-strip{padding:40px clamp(20px,5vw,65px);background:#101113;box-shadow:none;gap:clamp(15px,4vw,55px);border:1px solid #ffffff10}
+.stat-num{font-family:inherit;font-size:clamp(1.9rem,3.5vw,3.3rem);font-weight:700;letter-spacing:-.07em;color:#eee}
+.stat-label{font-family:inherit;text-transform:none;font-size:13px;letter-spacing:-.01em;color:#a6a8ab;margin-top:8px}
+.section{padding:clamp(50px,8vw,100px) clamp(18px,5vw,80px)}.section-title{font-family:inherit;font-weight:700;background:none;-webkit-text-fill-color:#fff;font-size:clamp(2.4rem,5vw,4.6rem);letter-spacing:-.065em;line-height:1.08}
+.section-sub{color:#b9bbc0;font-size:1.08rem}.orange-line{height:2px;width:36px;border-radius:10px;margin:18px auto 24px}
+.services-grid,.why-grid{gap:16px}.service-card,.why-card,.project-card,.review-card,.form-wrap,.review-form-wrap{background:#131517;border:1px solid #ffffff14;border-radius:22px;box-shadow:none}
+.service-card::before{display:none}.service-card:hover,.why-card:hover,.project-card:hover{border-color:#ff8948aa;box-shadow:0 10px 40px #0004}
+.service-title,.why-title,.project-name{font-family:inherit;letter-spacing:-.03em;text-transform:none;font-weight:650;font-size:1.3rem}.service-desc,.why-desc,.project-desc{color:#b2b3b5}
+.why-num{font-family:inherit;font-weight:700;font-size:2.8rem;letter-spacing:-.08em}.service-icon{font-size:1.95rem}
+.page-hero{min-height:58svh;background:#070809;align-items:end;text-align:left;justify-content:start;padding:90px clamp(18px,7vw,110px) 54px}
+.page-hero-photo{filter:saturate(.8) contrast(1.05);background-image:linear-gradient(0deg,#060708e8,transparent 85%),var(--page-photo)}
+.page-hero-glow,.page-hero-grid{opacity:.15}
+.page-hero-content{backdrop-filter:none;background:none;border:none;box-shadow:none;border-radius:0;padding:0;text-align:left}
+.page-title{font-family:inherit;letter-spacing:-.06em;font-weight:700;background:none;-webkit-text-fill-color:#fff;font-size:clamp(2.6rem,7vw,6.5rem);line-height:.98}
+.page-title span{font-size:.48em;color:#ddd;-webkit-text-fill-color:#ddd;letter-spacing:-.03em;font-weight:600;margin-top:12px}
+.page-kicker{font-family:inherit;font-size:12px;letter-spacing:.15em}.page-desc{margin:0;color:#ccc}
+.project-badge{border-radius:100px}.project-tag{font-family:inherit;letter-spacing:.07em}.project-img{height:clamp(220px,30vw,340px)}
+.form-title{font-family:inherit;letter-spacing:-.04em;font-weight:700}.form-group label,.reviewer-name,.step-label{font-family:inherit;letter-spacing:.03em;text-transform:none}
+.form-group input,.form-group select,.form-group textarea{font-family:inherit;font-size:16px;border:1px solid #ffffff20;border-radius:11px;background:#0c0e10}
+.form-wrap,.review-form-wrap{padding:clamp(18px,4vw,38px)}
+.orange-banner{background:#ff8948;padding:clamp(35px,7vw,80px) 18px;border:0}
+.orange-banner h2{font-family:inherit;font-weight:750;letter-spacing:-.06em;font-size:clamp(2.2rem,5vw,4.5rem);line-height:1.04}
+.phone-big{font-family:inherit;font-weight:700;font-size:clamp(1.9rem,4vw,3.7rem);letter-spacing:-.05em}.phone-big a,.footer-phone a,.contact-text-val a{color:inherit;text-decoration:none}
+footer{background:#08090a;border-color:#ffffff14}.footer-tagline,.footer-copy{color:#828488}.footer-links button{font-family:inherit;color:#c9c9cb;text-transform:none;letter-spacing:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+@media(max-width:700px){
+ nav{padding:0 14px}.hero{min-height:100svh;padding:110px 20px 42px}.hero-content{padding:0 0 42px}.hero-photo{background-position:center 58%}
+ .hero-title{font-size:clamp(3.2rem,14vw,6.5rem);line-height:.94}.hero-title span{font-size:.63em;margin-top:12px}.hero-sub{font-size:16px;margin-bottom:19px}.hero-kicker{font-size:10px;margin-bottom:12px}.hero-eyebrow{font-size:12px;margin-bottom:8px}.hero-btns{gap:9px}.hero-btns button{padding:12px 17px}
+ .motion-story{height:175svh}.motion-still{min-height:0}.motion-wrap{padding-top:70px;width:calc(100% - 30px)}
+ .motion-heading{font-size:clamp(1.9rem,9vw,3rem);margin-bottom:12px}.motion-comparison{height:clamp(190px,43svh,450px);border-radius:18px}
+ .motion-divider{margin:16px 0 10px}.motion-note{font-size:11px}.motion-kicker{font-size:10px}.motion-caption{height:33px;font-size:10px}
+ .motion-label{font-size:11px;padding:5px 9px;top:10px}.stats-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;padding:24px 16px}
+ .page-hero{min-height:44svh;padding:56px 20px 30px}.page-title{font-size:3rem}.page-title span{font-size:.5em}.section{padding-left:16px;padding-right:16px}.projects-grid,.reviews-grid,.services-grid,.why-grid{grid-template-columns:1fr}
+ .page-hero-content{width:100%}.footer-links button{font-size:14px}
+ .hero-photo,.hero-bg{will-change:transform}
+}
+@media(max-height:650px) and (orientation:landscape){.motion-still{min-height:0}.motion-comparison{height:36svh}.motion-note,.motion-caption{display:none}.motion-wrap{padding-top:72px}.motion-divider{margin:8px 0 6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion-story{height:auto}.motion-still{position:relative;height:auto;padding:35px 0;min-height:0}.motion-img{transform:none!important}.motion-wrap{padding-top:0}.hero-content{animation:none}.parallax-layer{transform:none!important}.service-card,.why-card,.project-card,.btn-primary,.btn-secondary{transition:none}}
+
 </style>
 </head>
 <body>
@@ -195,26 +278,44 @@ footer{background:#050505;border-top:1px solid #1a1a1a;padding:3rem 2rem 2rem;te
 
 <div class="page active" id="page-accueil">
   <section class="hero">
-    <div class="hero-photo parallax-layer" data-parallax-speed="0.34" data-parallax-scale="1.14"></div>
+    <div class="hero-photo parallax-layer" data-parallax-speed="0.16" data-parallax-scale="1.12"></div>
     <div class="hero-bg parallax-layer" data-parallax-speed="0.18"></div>
     <div class="hero-grid parallax-layer" data-parallax-speed="0.12"></div>
     <div class="hero-logo-glow parallax-layer" data-parallax-speed="0.24" data-parallax-scale="1.06"></div>
     <div class="hero-road parallax-layer" data-parallax-speed="0.42" data-parallax-base="translateX(-50%)"></div>
     <div class="hero-content parallax-layer" data-parallax-speed="-0.08">
-      <div class="hero-kicker">Montreal et Région • Résidentiel & Commercial</div>
-      <div class="hero-eyebrow">Service Professionnel de Scellant d'Asphalte</div>
-      <h1 class="hero-title">L'Entrée<span>Scellant d'Asphalte au Bitume</span></h1>
-      <p class="hero-sub">Protégez et embellissez votre entrée avec un fini noir profond, durable et propre. Réparation de fissures, nettoyage, scellant professionnel et résultats qui attirent l'oeil même chez les voisins trop curieux.</p>
+      <div class="hero-kicker">Montréal et région • Résidentiel & commercial</div>
+      <div class="hero-eyebrow">Votre entrée. Notre savoir-faire.</div>
+      <h1 class="hero-title">Le noir. <span>Comme au premier jour.</span></h1>
+      <p class="hero-sub">Scellant d’asphalte au bitume, réparation de fissures et finition professionnelle. On protège votre entrée et on lui redonne fière allure.</p>
       <div class="hero-btns">
         <button class="btn-primary" onclick="showPage('soumission')">Obtenir une Soumission</button>
-        <button class="btn-secondary" onclick="showPage('projets')">Voir Nos Projets</button>
+        <button class="btn-secondary" onclick="showPage('projets')">Découvrir nos réalisations</button>
       </div>
+      <div class="motion-cue"><span aria-hidden="true">↓</span> Défilez pour voir la différence</div>
     </div>
   </section>
-  <section class="parallax-band">
-    <div class="band-photo parallax-layer" data-parallax-speed="0.28" data-parallax-scale="1.16"></div>
-    <div class="band-shine parallax-layer" data-parallax-speed="0.14"></div>
-    <div class=
+  <section id="transformation" class="motion-story" aria-label="Transformation avant et après">
+    <div class="motion-still">
+      <div class="motion-background" aria-hidden="true"></div><div class="motion-shade" aria-hidden="true"></div>
+      <div class="motion-wrap">
+        <p class="motion-kicker">Nos réalisations • Avant / Après</p>
+        <h2 class="motion-heading">Voyez la différence.</h2>
+        <div class="motion-pager" aria-label="Choisir un projet">
+          <button type="button" data-project="0" aria-pressed="true">Grande allée</button>
+          <button type="button" data-project="1" aria-pressed="false">Maison</button>
+        </div>
+        <div class="motion-comparison" id="motion-comparison">
+          <img class="motion-img motion-before" id="motion-before" alt="Entrée avant application du scellant" loading="lazy">
+          <img class="motion-img motion-after" id="motion-after" alt="Entrée après application du scellant" loading="lazy">
+          <div class="motion-line" aria-hidden="true"></div>
+          <span class="motion-label after">APRÈS</span><span class="motion-label before">AVANT</span>
+        </div>
+        <div class="motion-caption" id="motion-caption">Grande allée • Rive-Nord, QC</div>
+        <input type="range" class="motion-slider" id="motion-slider" min="0" max="100" value="0" aria-label="Comparer la photo avant et après">
+        <div class="motion-divider" aria-hidden="true"></div>
+        <p class="motion-note">Défilez ou utilisez le curseur pour découvrir les photos de nos travaux.</p>
+      </div>
     </div>
   </section>
   <div class="stats-strip">
@@ -229,7 +330,7 @@ footer{background:#050505;border-top:1px solid #1a1a1a;padding:3rem 2rem 2rem;te
     <div class="services-grid">
       <div class="service-card"><div class="service-icon">&#128739;</div><div class="service-title">Scellant au Bitume</div><div class="service-desc">Application d'un scellant bitumineux de qualité supérieure qui protège contre les UV, l'eau et les produits chimiques.</div></div>
       <div class="service-card"><div class="service-icon">&#128295;</div><div class="service-title">Réparation de Fissures</div><div class="service-desc">Colmatage professionnel des fissures avant l'application du scellant pour maximiser la durabilité.</div></div>
-      <div class="service-card"><div class="service-icon">&#127968;</div><div class="service-title">RéSsidentiel et Commercial</div><div class="service-desc">Entrées residentielles, stationnements commerciaux et zones industrielles.</div></div>
+      <div class="service-card"><div class="service-icon">&#127968;</div><div class="service-title">Résidentiel et commercial</div><div class="service-desc">Entrées residentielles, stationnements commerciaux et zones industrielles.</div></div>
       <div class="service-card"><div class="service-icon">&#127912;</div><div class="service-title">Marquage Stationnement</div><div class="service-desc">Peinture de lignes et marquage au sol, jaune, blanc, symboles.</div></div>
       <div class="service-card"><div class="service-icon">&#9989;</div><div class="service-title">Inspection Gratuite</div><div class="service-desc">Évaluation complète de l'état de votre asphalte et recommandations sans frais.</div></div>
     </div>
@@ -246,7 +347,7 @@ footer{background:#050505;border-top:1px solid #1a1a1a;padding:3rem 2rem 2rem;te
   <div class="orange-banner">
     <h2>Pret a Redonner Vie a Votre Entrée?</h2>
     <p>Contactez-nous aujourd'hui pour une soumission gratuite et sans engagement.</p>
-    <div class="phone-big">514-758-8386</div>
+    <div class="phone-big"><a href="tel:+15147588386">514-758-8386</a></div>
     <button class="btn-dark" onclick="showPage('soumission')">Demander une Soumission</button>
   </div>
   <footer>
@@ -259,8 +360,8 @@ footer{background:#050505;border-top:1px solid #1a1a1a;padding:3rem 2rem 2rem;te
       <button onclick="showPage('contact')">Contact</button>
       <button onclick="showPage('soumission')">Soumission</button>
     </div>
-    <div class="footer-phone">514-758-8386</div>
-    <div class="footer-copy">2025 L'Entree - Scellant d'Asphalte au Bitume. Tous droits reserves.</div>
+    <div class="footer-phone"><a href="tel:+15147588386">514-758-8386</a></div>
+    <div class="footer-copy">2026 L'Entrée - Scellant d'Asphalte au Bitume. Tous droits reserves.</div>
   </footer>
 </div>
 
@@ -303,8 +404,8 @@ footer{background:#050505;border-top:1px solid #1a1a1a;padding:3rem 2rem 2rem;te
         <button onclick="showPage('contact')">Contact</button>
         <button onclick="showPage('soumission')">Soumission</button>
       </div>
-      <div class="footer-phone">514-758-8386</div>
-      <div class="footer-copy">2025 L'Entree - Scellant d'Asphalte au Bitume. Tous droits reserves.</div>
+      <div class="footer-phone"><a href="tel:+15147588386">514-758-8386</a></div>
+      <div class="footer-copy">2026 L'Entrée - Scellant d'Asphalte au Bitume. Tous droits reserves.</div>
     </footer>
   </div>
 </div>
@@ -317,7 +418,7 @@ footer{background:#050505;border-top:1px solid #1a1a1a;padding:3rem 2rem 2rem;te
       <div class="page-hero-grid parallax-layer" data-parallax-speed="0.07"></div>
       <div class="page-hero-content">
         <div class="page-kicker">Confiance / Réputation / Satisfaction</div>
-        <h1 class="page-title">Avis Clients<span>Les preuve qui rassure</span></h1>
+        <h1 class="page-title">Avis Clients<span>Les preuves qui rassurent</span></h1>
       </div>
     </section>
     <section class="section section-premium section-dark"><div class="parallax-surface parallax-layer" data-parallax-speed="0.06" data-parallax-scale="1.08"></div><div class="section-inner">
@@ -365,8 +466,8 @@ footer{background:#050505;border-top:1px solid #1a1a1a;padding:3rem 2rem 2rem;te
         <button onclick="showPage('contact')">Contact</button>
         <button onclick="showPage('soumission')">Soumission</button>
       </div>
-      <div class="footer-phone">514-758-8386</div>
-      <div class="footer-copy">2025 L'Entree - Scellant d'Asphalte au Bitume. Tous droits reserves.</div>
+      <div class="footer-phone"><a href="tel:+15147588386">514-758-8386</a></div>
+      <div class="footer-copy">2026 L'Entrée - Scellant d'Asphalte au Bitume. Tous droits reserves.</div>
     </footer>
   </div>
 </div>
@@ -387,10 +488,10 @@ footer{background:#050505;border-top:1px solid #1a1a1a;padding:3rem 2rem 2rem;te
         <div class="contact-info">
           <h3>On est la pour <span>vous aider</span></h3>
           <p style="color:#888;margin-bottom:2rem;line-height:1.7;">Appelez-nous ou remplissez le formulaire, on vous repond dans les 24h.</p>
-          <div class="contact-item"><div class="contact-icon">&#128222;</div><div><div class="contact-text-label">Telephone</div><div class="contact-text-val">514-758-8386</div></div></div>
+          <div class="contact-item"><div class="contact-icon">&#128222;</div><div><div class="contact-text-label">Telephone</div><div class="contact-text-val"><a href="tel:+15147588386">514-758-8386</a></div></div></div>
           <div class="contact-item"><div class="contact-icon">&#128205;</div><div><div class="contact-text-label">Secteur Desservi</div><div class="contact-text-val">Montreal, Laval, Longueuil, Rive-Sud, Rive-Nord</div></div></div>
           <div class="contact-item"><div class="contact-icon">&#128336;</div><div><div class="contact-text-label">Heures de Service</div><div class="contact-text-val">Lundi-Samedi: 7h a 19h. Dimanche: Sur rendez-vous</div></div></div>
-          <div class="contact-item"><div class="contact-icon">&#9993;</div><div><div class="contact-text-label">Courriel</div><div class="contact-text-val">Lentreescellant@gmail.com</div></div></div>
+          <div class="contact-item"><div class="contact-icon">&#9993;</div><div><div class="contact-text-label">Courriel</div><div class="contact-text-val"><a href="mailto:Lentreescellant@gmail.com">Lentreescellant@gmail.com</a></div></div></div>
         </div>
         <div class="form-wrap">
           <div class="form-title">Envoyer un <span>Message</span></div>
@@ -445,8 +546,8 @@ footer{background:#050505;border-top:1px solid #1a1a1a;padding:3rem 2rem 2rem;te
         <button onclick="showPage('contact')">Contact</button>
         <button onclick="showPage('soumission')">Soumission</button>
       </div>
-      <div class="footer-phone">514-758-8386</div>
-      <div class="footer-copy">2025 L'Entree - Scellant d'Asphalte au Bitume. Tous droits reserves.</div>
+      <div class="footer-phone"><a href="tel:+15147588386">514-758-8386</a></div>
+      <div class="footer-copy">2026 L'Entrée - Scellant d'Asphalte au Bitume. Tous droits reserves.</div>
     </footer>
   </div>
 </div>
@@ -582,8 +683,8 @@ footer{background:#050505;border-top:1px solid #1a1a1a;padding:3rem 2rem 2rem;te
         <button onclick="showPage('contact')">Contact</button>
         <button onclick="showPage('soumission')">Soumission</button>
       </div>
-      <div class="footer-phone">514-758-8386</div>
-      <div class="footer-copy">2025 L'Entree - Scellant d'Asphalte au Bitume. Tous droits reserves.</div>
+      <div class="footer-phone"><a href="tel:+15147588386">514-758-8386</a></div>
+      <div class="footer-copy">2026 L'Entrée - Scellant d'Asphalte au Bitume. Tous droits reserves.</div>
     </footer>
   </div>
 </div>
@@ -695,6 +796,7 @@ function submitContact(){
 }
 function nextStep(n){
   if(n===2){
+    var inputs=document.querySelectorAll('#step-1 input'); for(var i=0;i<inputs.length;i++){if(!inputs[i].checkValidity()){inputs[i].reportValidity();return;}}
     if(!document.getElementById('s-prenom').value.trim()||!document.getElementById('s-nom').value.trim()||!document.getElementById('s-adresse').value.trim()||!document.getElementById('s-tel').value.trim()){
       showToast('Champs requis','Veuillez remplir tous les champs obligatoires.');return;
     }
@@ -728,14 +830,14 @@ function initParallax(){
   var layers=[].slice.call(document.querySelectorAll('.parallax-layer,[data-parallax-speed]'));
   if(!layers.length) return;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var mobile=window.innerWidth<768;
+  
   function resetLayers(){
     layers.forEach(function(layer){
       var base=layer.getAttribute('data-parallax-base')||'';
       layer.style.transform=base||'translate3d(0,0,0)';
     });
   }
-  if(reduce||mobile){
+  if(reduce){
     resetLayers();
     return;
   }
@@ -743,12 +845,13 @@ function initParallax(){
   function update(){
     var viewportH=window.innerHeight||document.documentElement.clientHeight;
     layers.forEach(function(layer){
-      var target=layer.closest('.hero')||layer.closest('.parallax-band')||layer.closest('.section-dark')||layer.parentElement||layer;
+      var target=layer.closest('.hero')||layer.closest('.parallax-band')||layer.closest('.page-hero')||layer.closest('.section-dark')||layer.parentElement||layer;
       var rect=target.getBoundingClientRect();
+      if(!rect.height||rect.bottom < -180 || rect.top > viewportH+180) return;
       var center=rect.top + rect.height/2;
       var distance=(viewportH/2)-center;
       var speed=parseFloat(layer.getAttribute('data-parallax-speed')||'0');
-      var shift=Math.max(Math.min(distance*speed, 220), -220);
+      var amp=window.innerWidth<768?0.30:1; var cap=window.innerWidth<768?70:220; var shift=Math.max(Math.min(distance*speed*amp, cap), -cap);
       var base=layer.getAttribute('data-parallax-base')||'';
       var scale=parseFloat(layer.getAttribute('data-parallax-scale')||'1');
       var transform=(base?base+' ':'')+'translate3d(0,'+shift.toFixed(1)+'px,0)'+(scale!==1?' scale('+scale+')':'');
@@ -768,6 +871,29 @@ setParallaxAssets();
 buildProjects();
 renderReviews();
 initParallax();
+
+(function initImmersiveStory(){
+  const story=document.getElementById('transformation'), before=document.getElementById('motion-before'),after=document.getElementById('motion-after'), cap=document.getElementById('motion-caption'),slider=document.getElementById('motion-slider'), choices=[...story.querySelectorAll('[data-project]')], reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const pairs=[{before:'p8',after:'p7',label:'Grande allée • Rive-Nord, QC'},{before:'p9',after:'p6',label:'Maison • Longueuil, QC'}];
+  let active=0,current=0,manualUntil=0,ticking=false;
+  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+  function paint(value,zoom=1.04){current=clamp(value,0,1);story.style.setProperty('--reveal',current.toFixed(3));story.style.setProperty('--zoom',zoom.toFixed(3));slider.value=String(Math.round(current*100));slider.setAttribute('aria-valuetext',Math.round(current*100)+' % après');}
+  function selectProject(i){active=i;const p=pairs[i];before.src=PHOTOS[p.before];after.src=PHOTOS[p.after];story.style.setProperty('--story-image','url("'+PHOTOS[p.after]+'")');cap.textContent=p.label;choices.forEach((c,k)=>c.setAttribute('aria-pressed',k===i?'true':'false'));}
+  function update(){ticking=false;if(!story.getClientRects().length)return;
+    const r=story.getBoundingClientRect(),h=story.querySelector('.motion-still').offsetHeight,room=Math.max(1,r.height-h);
+    const progress=clamp(-r.top/room,0,1);
+    if(reduce.matches){paint(current,1);return;}
+    if(Date.now()<manualUntil&&r.top<window.innerHeight&&r.bottom>0){paint(current,1.04);return;}
+    const eased=clamp((progress-.06)/.83,0,1);paint(eased,1.04+progress*.09);
+  }
+  function queue(){if(!ticking){requestAnimationFrame(update);ticking=true;}}
+  slider.addEventListener('input',()=>{manualUntil=Date.now()+14000;paint(Number(slider.value)/100,1.025);});
+  choices.forEach((b,i)=>b.addEventListener('click',()=>{selectProject(i);manualUntil=Date.now()+10000;paint(.50,1.025)}));
+  window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue);reduce.addEventListener?.('change',queue);
+  document.addEventListener('click',queue,{passive:true});
+  selectProject(0);paint(reduce.matches?.5:0,1.04);queue();
+})();
+
 </script>
 </body>
 </html>
