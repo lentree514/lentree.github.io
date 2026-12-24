@@ -401,12 +401,24 @@ body,.page.active,#page-accueil{overflow:visible}
  .cine-control{bottom:38px;left:auto;right:12px;transform:none}.cine-rail{bottom:18px}
 }
 
+
+/* Brand mark: original PNG, previously hidden in the hero. */
+.nav-logo{display:block;flex:0 0 148px;width:148px;height:58px;min-width:0;background:var(--logo-bg) center/contain no-repeat;-webkit-background-clip:border-box;color:transparent;font-size:0;-webkit-text-fill-color:transparent}
+.nav-logo span{font-size:0}
+.hero-brand{display:block;width:clamp(155px,19vw,246px);aspect-ratio:2/1;background:var(--logo-bg) center/contain no-repeat;margin:0 0 20px;filter:drop-shadow(0 5px 13px #000b)}
+.footer-logo{width:180px;height:90px;margin:0 auto 10px;background:var(--logo-bg) center/contain no-repeat;-webkit-background-clip:border-box;font-size:0;color:transparent;-webkit-text-fill-color:transparent}.footer-logo span{font-size:0}
+#page-projets .project-img{height:clamp(260px,34vw,390px);position:relative;isolation:isolate;background:#141517}
+#page-projets .project-img img{transform:translate3d(0,var(--project-shift,0px),0) scale(var(--project-scale,1));transform-origin:center;transition:none;will-change:transform}
+#page-projets .project-card:hover .project-img img{transform:translate3d(0,var(--project-shift,0px),0) scale(var(--project-scale,1))}
+@media(max-width:768px){.nav-logo{flex:0 0 116px;width:116px;height:52px}.hero-brand{width:158px;margin-bottom:14px}#page-projets .project-img{height:clamp(240px,70vw,360px)}}
+@media(max-width:355px){.nav-logo{flex-basis:94px;width:94px}}
+@media(prefers-reduced-motion:reduce){#page-projets .project-img img,#page-projets .project-card:hover .project-img img{transform:none!important;will-change:auto}}
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="nav-logo" onclick="showPage('accueil')">L'<span>Entrée</span></div>
+  <div class="nav-logo" role="button" tabindex="0" aria-label="L’Entrée – accueil" onclick="showPage('accueil')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('accueil')}">L'<span>Entrée</span></div>
   <div class="nav-links" id="navLinks">
     <button onclick="showPage('accueil')" id="nav-accueil" class="active">Accueil</button>
     <button onclick="showPage('projets')" id="nav-projets">Nos Projets</button>
@@ -426,6 +438,7 @@ body,.page.active,#page-accueil{overflow:visible}
     <div class="hero-logo-glow parallax-layer" data-parallax-speed="0.24" data-parallax-scale="1.06"></div>
     <div class="hero-road parallax-layer" data-parallax-speed="0.42" data-parallax-base="translateX(-50%)"></div>
     <div class="hero-content parallax-layer" data-parallax-speed="-0.08">
+      <div class="hero-brand" role="img" aria-label="Logo original de L’Entrée – scellant d’asphalte au bitume"></div>
       <div class="hero-kicker">Montréal et région • Résidentiel & commercial</div>
       <div class="hero-eyebrow">Votre entrée. Notre savoir-faire.</div>
       <h1 class="hero-title">Le noir. <span>Comme au premier jour.</span></h1>
@@ -1096,6 +1109,30 @@ initParallax();
  reduce.addEventListener?.('change',()=>{if(preferenceOverride===null)setMode(!reduce.matches);queue()});
  window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue);document.addEventListener('click',queue,{passive:true});
  selectProject(0);compare(.5);setMode(!reduce.matches);if(animated)paint(0);queue();
+})();
+
+
+(function projectPhotoDepth(){
+ const page=document.getElementById('page-projets');
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let pending=false;
+ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ function paint(){
+   pending=false;
+   if(!page.classList.contains('active'))return;
+   const vh=window.innerHeight;
+   for(const frame of page.querySelectorAll('.project-img')){
+     const r=frame.getBoundingClientRect();
+     if(r.bottom<0||r.top>vh)continue;
+     if(reduced.matches){frame.style.setProperty('--project-shift','0px');frame.style.setProperty('--project-scale','1');continue;}
+     const progress=clamp((vh-(r.top+r.height/2))/(vh+r.height)*2-.5,-1,1);
+     const normalized=clamp((vh/2-r.top-r.height/2)/(vh/2+r.height/2),-1,1);
+     frame.style.setProperty('--project-shift',(normalized*r.height*.135).toFixed(1)+'px');
+     frame.style.setProperty('--project-scale',(1.31+.035*Math.abs(progress)).toFixed(3));
+   }
+ }
+ function queue(){if(!pending){pending=true;requestAnimationFrame(paint)}}
+ window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue);document.addEventListener('click',queue,{passive:true});document.addEventListener('keydown',queue,{passive:true});reduced.addEventListener?.('change',queue);queue();
 })();
 
 </script>
